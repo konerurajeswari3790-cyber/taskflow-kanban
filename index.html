@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Sprint &amp; Kanban Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1 class="app-title">TaskFlow</h1>
+    </div>
+
+    <form class="add-task-form" action="#" method="post">
+      <label class="visually-hidden" for="task-input">Task title</label>
+      <input
+        id="task-input"
+        class="task-input"
+        type="text"
+        name="title"
+        placeholder="Add a new task..."
+        autocomplete="off"
+        required
+      >
+
+      <label class="visually-hidden" for="priority-select">Priority</label>
+      <select id="priority-select" class="priority-select" name="priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+
+      <button class="add-task-btn" type="submit">Add</button>
+    </form>
+  </header>
+
+  <main class="board" aria-label="Kanban Board">
+    <section class="column" data-status="todo" aria-labelledby="heading-todo">
+      <header class="column-header">
+        <h2 id="heading-todo" class="column-title">
+          To Do <span class="task-count">(3)</span>
+        </h2>
+      </header>
+
+      <div class="task-list">
+        <article class="task-card">
+          <h3 class="task-title">Design authentication flow wireframes</h3>
+          <div class="task-meta">
+            <span class="priority-label priority-high">High</span>
+            <time class="task-due-date" datetime="2026-12-12">Due Dec 12</time>
+          </div>
+        </article>
+
+        <article class="task-card">
+          <h3 class="task-title">Set up CI/CD lint and test pipeline</h3>
+          <div class="task-meta">
+            <span class="priority-label priority-medium">Medium</span>
+            <time class="task-due-date" datetime="2026-12-15">Due Dec 15</time>
+          </div>
+        </article>
+
+        <article class="task-card">
+          <h3 class="task-title">Audit color contrast across dashboard views</h3>
+          <div class="task-meta">
+            <span class="priority-label priority-low">Low</span>
+            <time class="task-due-date" datetime="2026-12-18">Due Dec 18</time>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="column" data-status="in-progress" aria-labelledby="heading-in-progress">
+      <header class="column-header">
+        <h2 id="heading-in-progress" class="column-title">
+          In Progress <span class="task-count">(2)</span>
+        </h2>
+      </header>
+
+      <div class="task-list">
+        <article class="task-card">
+          <h3 class="task-title">Implement REST API pagination for sprint backlog</h3>
+          <div class="task-meta">
+            <span class="priority-label priority-high">High</span>
+            <time class="task-due-date" datetime="2026-12-11">Due Dec 11</time>
+          </div>
+        </article>
+
+        <article class="task-card">
+          <h3 class="task-title">Draft onboarding checklist copy for new teams</h3>
+          <div class="task-meta">
+            <span class="priority-label priority-medium">Medium</span>
+            <time class="task-due-date" datetime="2026-12-14">Due Dec 14</time>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="column" data-status="done" aria-labelledby="heading-done">
+      <header class="column-header">
+        <h2 id="heading-done" class="column-title">
+          Done <span class="task-count">(1)</span>
+        </h2>
+      </header>
+
+      <div class="task-list">
+        <article class="task-card">
+          <h3 class="task-title">Initialize repository and branch protection rules</h3>
+          <div class="task-meta">
+            <span class="priority-label priority-low">Low</span>
+            <time class="task-due-date" datetime="2026-12-09">Due Dec 9</time>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
